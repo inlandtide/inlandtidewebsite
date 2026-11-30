@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { preload } from "react-dom";
+import hero480 from "./images/home-hero-480.avif";
+import hero768 from "./images/home-hero-768.avif";
+import hero1080 from "./images/home-hero-1080.avif";
+import hero1536 from "./images/home-hero-1536.avif";
+import hero2048 from "./images/home-hero-2048.avif";
 import Link from "next/link";
 import ContactForm from "./components/ContactForm";
 import JsonLd from "./components/JsonLd";
@@ -191,20 +197,39 @@ function ServiceIcon({ slug, title }: ServiceIconProps) {
   );
 }
 
+function HomeHeroImage() {
+  const sizes = "100vw";
+  // Turbopack fingerprints these pre-encoded files but supplies placeholder AVIF dimensions.
+  const srcSet = [
+    `${hero480.src} 480w`, `${hero768.src} 768w`, `${hero1080.src} 1080w`,
+    `${hero1536.src} 1536w`, `${hero2048.src} 2048w`,
+  ].join(", ");
+  preload(hero768.src, { as: "image", type: "image/avif", imageSrcSet: srcSet, imageSizes: sizes, fetchPriority: "high" });
+  const { props } = getImageProps({
+    src: "/images/placeholders/home-hero-moulding-interior.jpg",
+    alt: "Bright luxury interior with decorative wall moulding and refined finish carpentry",
+    fill: true,
+    sizes,
+    loading: "eager",
+    fetchPriority: "high",
+    className: "object-cover opacity-42",
+  });
+  return (
+    <picture className="contents">
+      <source type="image/avif" srcSet={srcSet} sizes={sizes} />
+      {/* The original optimized photograph is the fallback for older browsers. */}
+      <img {...props} alt={props.alt} />
+    </picture>
+  );
+}
+
 export default function Home() {
   return (
     <PageShell>
       <main className="bg-[#FEFAF1]">
         <JsonLd data={breadcrumbSchema([{ name: "Home", url: siteUrl }])} />
         <section className="relative flex min-h-[calc(92vh-89px)] items-center overflow-hidden bg-[#081828] text-[#FEFAF1] lg:min-h-[calc(88vh-89px)]">
-          <Image
-            src="/images/placeholders/home-hero-moulding-interior.jpg"
-            alt="Bright luxury interior with decorative wall moulding and refined finish carpentry"
-            fill
-            loading="eager"
-            fetchPriority="high"
-            className="object-cover opacity-42"
-          />
+          <HomeHeroImage />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,24,40,0.55),rgba(8,24,40,0.90))]" />
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#081828] to-transparent" />
           <div className="container-xl relative py-24 text-center">

@@ -24,6 +24,7 @@ export function SiteHeader() {
             sizes="(min-width: 64rem) 6.34rem, (min-width: 40rem) 5.43rem, 4.53rem"
             className="h-20 w-auto object-contain sm:h-24 lg:h-28"
             loading="eager"
+            fetchPriority="low"
           />
         </Link>
 
