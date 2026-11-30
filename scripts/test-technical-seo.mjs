@@ -56,7 +56,11 @@ test("every sitemap page retains canonical/indexability, corrected business iden
       const hero = tags(html, "img").find(({ fetchpriority }) => fetchpriority === "high");
       assert.ok(hero, "the hero must be discoverable in the initial HTML");
       assert.equal(hero.loading, "eager");
-      assert.ok(tags(html, "link").some((link) => link.rel === "preload" && link.as === "image" && link.fetchpriority === "high" && link.imagesrcset === hero.srcset));
+      const source = url.pathname === "/" ? tags(html, "source").find(tag => tag.type === "image/avif") : undefined;
+      if (url.pathname === "/") {
+        assert.deepEqual(source?.srcset.split(", ").map(candidate => candidate.split(" ")[1]), ["480w", "768w", "1080w", "1536w", "2048w"]);
+      }
+      assert.ok(tags(html, "link").some((link) => link.rel === "preload" && link.as === "image" && link.fetchpriority === "high" && link.imagesrcset === (source?.srcset ?? hero.srcset)));
     });
   }
 });
