@@ -90,6 +90,11 @@ export function channel(touch: Touch): string {
   if (touch.signal === "meta-click") return "Meta social (paid/organic unknown)";
   if (metaSource(touch.source) && paidMedium(touch.medium)) return "Meta Ads";
   if (["google", "google.com", "googleads"].includes(touch.source) && paidMedium(touch.medium)) return "Google Ads";
+  // A ChatGPT referral may carry an organic UTM or another campaign's name.
+  // Only an explicit paid medium counts as an ad.
+  if (touch.source === "chatgpt" || isHost(touch.source, "chatgpt.com") || touch.source === "chat.openai.com") {
+    return paidMedium(touch.medium) ? "ChatGPT Ads" : "ChatGPT referral";
+  }
   if (touch.medium === "organic") return "Organic search / SEO";
   if (paidMedium(touch.medium)) return "Other paid campaign";
   if (metaSource(touch.source) || isHost(touch.source, "facebook.com") || isHost(touch.source, "instagram.com")) return "Meta social (paid/organic unknown)";

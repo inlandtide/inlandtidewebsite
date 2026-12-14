@@ -20,6 +20,21 @@ test('Google ad markers take precedence; paid Meta requires paid tagging', () =>
   assert.equal(core.channel(touch('?fbclid=test')), 'Meta social (paid/organic unknown)');
   assert.equal(core.channel(touch('', 'https://l.facebook.com/')), 'Meta social (paid/organic unknown)');
 });
+test('ChatGPT Ads require a paid tag and retain campaign detail across a direct return', () => {
+  const paid = touch('?utm_source=ChatGPT&utm_medium=CPC&utm_campaign=stl_moulding_consultations&utm_content=picture_frame');
+  const result = core.summarizeAttribution(core.advanceAttribution(core.advanceAttribution(null, paid), touch()));
+  assert.equal(result.leadSource, 'ChatGPT Ads');
+  assert.equal(result.campaign, 'stl_moulding_consultations');
+  assert.equal(result.sourceMedium, 'chatgpt / cpc');
+  assert.ok(result.attributionDetails.includes('picture_frame'));
+  assert.equal(core.channel(touch('?utm_source=chatgpt.com&utm_medium=organic&utm_campaign=google_business_profile')), 'ChatGPT referral');
+  assert.equal(core.channel(touch('?utm_source=chatgpt.com&utm_medium=ai-assistant')), 'ChatGPT referral');
+  assert.equal(core.channel(touch('', 'https://chatgpt.com/')), 'ChatGPT referral');
+  assert.equal(core.channel(touch('', 'https://chat.openai.com/')), 'ChatGPT referral');
+  assert.equal(core.channel(touch('', 'https://chatgpt.com.example.org/')), 'Referral');
+  assert.equal(core.channel(touch('?gclid=demo&utm_source=chatgpt&utm_medium=cpc')), 'Google Ads');
+  assert.equal(core.channel(touch('?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile')), 'Organic search / SEO');
+});
 test('Search referrers, own-site navigation, and missing referrers are distinguished', () => {
   assert.equal(core.channel(touch('', 'https://www.google.com/search?q=trim')), 'Organic search / SEO');
   assert.equal(core.channel(touch('', 'https://www.google.com.attacker.test/')), 'Referral');
@@ -86,6 +101,35 @@ test('Email preserves attribution and escaping; unconfirmed background storage s
     assert.equal(sent.at(-1).subject.includes('[CHECK CRM]'),receipt?.status!=='success');
     assert.ok(sent[0].html.includes('&lt;script&gt;'));
     assert.ok(!sent[0].html.includes('<script>'));
+  }
+});
+test('website emails and CRM payloads carry the same paid or referral ChatGPT label', async () => {
+  for (const [query, label] of [
+    ['?utm_source=chatgpt&utm_medium=cpc&utm_campaign=stl_moulding_consultations', 'ChatGPT Ads'],
+    ['?utm_source=chatgpt.com&utm_medium=organic&utm_campaign=google_business_profile', 'ChatGPT referral'],
+  ]) {
+    const sent = [], pending = [];
+    const delivery = load('app/lib/contact-delivery.ts', {'./lead-attribution':core}, {
+      process:{env:{RESEND_API:'test',CRM_INGEST_SECRET:'test-key'}}, AbortSignal,
+      fetch:async (url, init) => {
+        sent.push(JSON.parse(init.body));
+        return {ok:true,status:200,json:async()=>({status:'success',integration:'crm_intake_v1',id:'test'})};
+      },
+    });
+    const route = load('app/api/contact/route.ts', {
+      '../../lib/lead-attribution':core, '../../lib/contact-delivery':delivery,
+      'next/server':{after:callback=>pending.push(callback), NextResponse:{json:(body,init)=>({body,...init})}},
+    });
+    const attribution = core.advanceAttribution(null, touch(query));
+    const result = await route.POST({json:async()=>({name:'Test',email:'test@example.com',message:'Crown moulding',attribution})});
+    assert.equal(result.status, 200);
+    assert.equal(sent.length, 1);
+    assert.ok(sent[0].subject.includes('[' + label + ']'));
+    await pending[0]();
+    assert.equal(sent.length, 2);
+    assert.equal(sent[1].sourceLabel, label);
+    assert.equal(sent[1].campaign, attribution.first.campaign);
+    assert.equal(sent[1].attribution.leadSource, label);
   }
 });
 test('Apps Script writes only Web Forms, preserves original columns, escapes formulas and acknowledges errors', () => {

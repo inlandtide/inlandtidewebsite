@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Image discovery, structured data and lead attribution
+
+- The sitemap now lists public gallery originals and page photos. Archived collections, ad landing pages and internal dashboards stay out.
+- The homepage uses a WebPage with its actual hero image. Business offers and service pages now use matching identifiers. The business also links to the site's existing address map.
+- Consultation emails and the CRM intake payload distinguish paid ChatGPT campaigns from ChatGPT referrals. A paid medium is required. Existing records, forms, data collection and delivery endpoints are unchanged.
+
 ## 2026-11-24 — Consultation requests with a blank location
 
 - Visitors who leave the location blank and enter an unclear one-word project description now see the clarification prompt before email or CRM delivery. Project type is optional.

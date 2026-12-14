@@ -10,7 +10,7 @@ import Link from "next/link";
 import ContactForm from "./components/ContactForm";
 import JsonLd from "./components/JsonLd";
 import { PageShell } from "./components/SiteChrome";
-import { breadcrumbSchema, pageMetadata, siteUrl } from "./data/seo";
+import { homePageSchema, pageMetadata } from "./data/seo";
 import { publicServices } from "./data/services";
 
 const promises = [
@@ -227,7 +227,7 @@ export default function Home() {
   return (
     <PageShell>
       <main className="bg-[#FEFAF1]">
-        <JsonLd data={breadcrumbSchema([{ name: "Home", url: siteUrl }])} />
+        <JsonLd data={homePageSchema} />
         <section className="relative flex min-h-[calc(92vh-89px)] items-center overflow-hidden bg-[#081828] text-[#FEFAF1] lg:min-h-[calc(88vh-89px)]">
           <HomeHeroImage />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,24,40,0.55),rgba(8,24,40,0.90))]" />

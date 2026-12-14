@@ -49,7 +49,29 @@ test("every sitemap page retains canonical/indexability, corrected business iden
       assert.ok(directives.includes("index"));
       assert.ok(directives.includes("max-image-preview:large"));
       assert.ok(!directives.includes("noindex"));
-      const business = schemas(html).find((schema) => schema["@id"] === `${canonicalOrigin}/#business`);
+      const data = schemas(html);
+      const business = data.find((schema) => schema["@id"] === `${canonicalOrigin}/#business`);
+      const crumbs = data.filter((schema) => schema["@type"] === "BreadcrumbList");
+      for (const trail of crumbs) {
+        assert.ok(trail.itemListElement.length >= 2, "a breadcrumb needs at least two items");
+        assert.equal(trail.itemListElement.at(-1).item, url.href);
+      }
+      if (url.pathname === "/") {
+        assert.equal(crumbs.length, 0);
+        const page = data.find((node) => node["@type"] === "WebPage");
+        assert.equal(page.url, url.href);
+        assert.equal(page.about["@id"], business["@id"]);
+        assert.equal(page.primaryImageOfPage.contentUrl, business.image[0]);
+      } else if (url.pathname.startsWith("/services/")) {
+        assert.equal(crumbs.length, 1);
+        const service = data.find((node) => node["@type"] === "Service");
+        const offer = business.makesOffer.find(({ itemOffered }) => itemOffered.url === url.href);
+        assert.equal(offer.itemOffered["@id"], service["@id"]);
+        assert.equal(offer.itemOffered.name, service.name);
+        assert.equal(service.mainEntityOfPage.url, url.href);
+        assert.equal(service.image, service.mainEntityOfPage.primaryImageOfPage.contentUrl);
+        assert.ok(sitemap.html.includes("<image:loc>" + service.image + "</image:loc>"));
+      }
       assert.equal(business.address.streetAddress, "1750 Salzman Ave");
       assert.equal(business.address.postalCode, "63133");
       assert.equal(business.parentOrganization["@id"], "https://ckcwoodworks.com/#business");
@@ -62,6 +84,24 @@ test("every sitemap page retains canonical/indexability, corrected business iden
       }
       assert.ok(tags(html, "link").some((link) => link.rel === "preload" && link.as === "image" && link.fetchpriority === "high" && link.imagesrcset === (source?.srcset ?? hero.srcset)));
     });
+  }
+});
+
+test("the image sitemap contains public originals with no archived or duplicate images per page", async () => {
+  const { html } = await request("/sitemap.xml");
+  assert.ok(html.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  const entries = [...html.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+  assert.ok(entries.length >= 16);
+  for (const [, block] of entries) {
+    const images = [...block.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map((match) => match[1]);
+    assert.ok(images.length > 0);
+    assert.equal(new Set(images).size, images.length);
+    if (block.includes("<loc>" + canonicalOrigin + "/gallery</loc>")) assert.ok(images.length > 10);
+    for (const src of images) {
+      assert.equal(new URL(src).origin, canonicalOrigin);
+      assert.match(new URL(src).pathname, /^\/images\//);
+      assert.doesNotMatch(src, /gazebos-pergolas|\?|#/);
+    }
   }
 });
 

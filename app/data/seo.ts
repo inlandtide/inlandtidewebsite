@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { businessAddress } from "./business";
+import { businessAddress, businessAddressMapUrl } from "./business";
 import { publicServices } from "./services";
 
 export const siteUrl = "https://mouldingstl.com";
 export const siteName = "Moulding Saint Louis";
 export const logoUrl = `${siteUrl}/moulding-stl-inverted-logo.png`;
 export const defaultOgImage = `${siteUrl}/images/placeholders/hero-workshop.jpg`;
+export const homeHeroUrl = `${siteUrl}/images/placeholders/home-hero-moulding-interior.jpg`;
+export const serviceImageUrl = (slug: string) => `${siteUrl}/images/placeholders/${slug}.jpg`;
 
 export const indexableRobots: Metadata["robots"] = {
   index: true,
@@ -69,7 +71,8 @@ export const localBusinessSchema = {
   url: siteUrl,
   telephone: "+1-314-818-0815",
   logo: logoUrl,
-  image: [logoUrl, defaultOgImage],
+  image: [homeHeroUrl, defaultOgImage],
+  hasMap: businessAddressMapUrl,
   description:
     "As the residential arm of CKC Woodworks, Moulding Saint Louis provides custom cabinetry, built-ins, moulding, wainscoting and finish carpentry for St. Louis homes.",
   parentOrganization: ckcOrganization,
@@ -109,9 +112,10 @@ export const localBusinessSchema = {
     "@type": "Offer",
     itemOffered: {
       "@type": "Service",
-      name: service.title,
-      description: service.summary,
-      areaServed: "St. Louis, MO",
+      "@id": `${siteUrl}/services/${service.slug}#service`,
+      name: `${service.title} in St. Louis`,
+      serviceType: service.title,
+      areaServed: stLouisServiceArea,
       provider: { "@id": `${siteUrl}/#business` },
       url: `${siteUrl}/services/${service.slug}`,
     },
@@ -126,6 +130,17 @@ export const websiteSchema = {
   url: siteUrl,
   publisher: { "@id": `${siteUrl}/#business` },
   inLanguage: "en-US",
+};
+
+export const homePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${siteUrl}/#webpage`,
+  name: siteName,
+  url: `${siteUrl}/`,
+  isPartOf: { "@id": websiteSchema["@id"] },
+  about: { "@id": localBusinessSchema["@id"] },
+  primaryImageOfPage: { "@type": "ImageObject", contentUrl: homeHeroUrl },
 };
 
 export const commercialWoodworkSchema = {
@@ -148,16 +163,25 @@ export const commercialWoodworkSchema = {
 };
 
 export function serviceSchema(service: { title: string; slug: string; summary: string; hero: string }, introduction?: string) {
+  const url = `${siteUrl}/services/${service.slug}`;
+  const image = serviceImageUrl(service.slug);
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${siteUrl}/services/${service.slug}#service`,
+    "@id": `${url}#service`,
     name: `${service.title} in St. Louis`,
     serviceType: service.title,
     description: introduction ?? (service.hero || service.summary),
-    url: `${siteUrl}/services/${service.slug}`,
+    url,
     areaServed: stLouisServiceArea,
-    image: `${siteUrl}/images/placeholders/${service.slug}.jpg`,
+    image,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      isPartOf: { "@id": websiteSchema["@id"] },
+      primaryImageOfPage: { "@type": "ImageObject", contentUrl: image },
+    },
     provider: { "@id": `${siteUrl}/#business` },
   };
 }
