@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — ChatGPT Business Hub verification
+
+- Added the public business verification meta tag to the homepage only. Page copy, forms and tracking are unchanged.
+
 ## 2026-12-14 — Image discovery, structured data and lead attribution
 
 - The sitemap now lists public gallery originals and page photos. Archived collections, ad landing pages and internal dashboards stay out.

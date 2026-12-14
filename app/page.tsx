@@ -20,12 +20,17 @@ const promises = [
   "Exceptional Customer Care",
 ];
 
-export const metadata: Metadata = pageMetadata({
-  title: "St. Louis Moulding & Finish Carpentry | Moulding Saint Louis",
-  description: "St. Louis installation specialists for custom moulding, wainscoting, cabinetry, built-ins and finish carpentry. The residential arm of CKC Woodworks. Free consultations.",
-  path: "/",
-  absoluteTitle: true,
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "St. Louis Moulding & Finish Carpentry | Moulding Saint Louis",
+    description: "St. Louis installation specialists for custom moulding, wainscoting, cabinetry, built-ins and finish carpentry. The residential arm of CKC Woodworks. Free consultations.",
+    path: "/",
+    absoluteTitle: true,
+  }),
+  verification: {
+    other: { "business-profile-verification": "8VOfv26w1he5F9TdeKyeP0ToAlESFcfkx-g72tpflH0" },
+  },
+};
 
 const experiencePoints = [
   "Thoughtful consultation before recommendations begin",
