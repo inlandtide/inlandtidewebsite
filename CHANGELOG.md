@@ -5,6 +5,8 @@
 - The sitemap now lists public gallery originals and page photos. Archived collections, ad landing pages and internal dashboards stay out.
 - The homepage uses a WebPage with its actual hero image. Business offers and service pages now use matching identifiers. The business also links to the site's existing address map.
 - Consultation emails and the CRM intake payload distinguish paid ChatGPT campaigns from ChatGPT referrals. A paid medium is required. Existing records, forms, data collection and delivery endpoints are unchanged.
+- The CRM continues to group ChatGPT referrals with its existing organic ChatGPT source. Paid Meta website inquiries use their own source, separate from instant forms.
+- Meta and Google browser tags now check the production hostname before loading, keeping local development and Vercel preview activity out of live reporting. The JavaScript-free pixel is restricted to production builds.
 
 ## 2026-11-24 — Consultation requests with a blank location
 

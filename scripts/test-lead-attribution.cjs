@@ -103,7 +103,7 @@ test('Email preserves attribution and escaping; unconfirmed background storage s
     assert.ok(!sent[0].html.includes('<script>'));
   }
 });
-test('website emails and CRM payloads carry the same paid or referral ChatGPT label', async () => {
+test('website emails keep paid and referral labels and CRM uses its existing organic category', async () => {
   for (const [query, label] of [
     ['?utm_source=chatgpt&utm_medium=cpc&utm_campaign=stl_moulding_consultations', 'ChatGPT Ads'],
     ['?utm_source=chatgpt.com&utm_medium=organic&utm_campaign=google_business_profile', 'ChatGPT referral'],
@@ -127,7 +127,7 @@ test('website emails and CRM payloads carry the same paid or referral ChatGPT la
     assert.ok(sent[0].subject.includes('[' + label + ']'));
     await pending[0]();
     assert.equal(sent.length, 2);
-    assert.equal(sent[1].sourceLabel, label);
+    assert.equal(sent[1].sourceLabel, label === 'ChatGPT referral' ? 'Organic search / SEO - Chat gpt search' : 'ChatGPT Ads');
     assert.equal(sent[1].campaign, attribution.first.campaign);
     assert.equal(sent[1].attribution.leadSource, label);
   }

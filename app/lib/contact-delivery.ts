@@ -4,6 +4,16 @@ import type { summarizeAttribution } from "./lead-attribution";
 const NOTIFY_EMAILS = ["tim@inlandtide.com", "ryan@inlandtide.com"];
 export type ContactLead = { name: string; email: string; phone: string; message: string; attribution: ReturnType<typeof summarizeAttribution> };
 
+// Match the existing organic ChatGPT reporting category exactly. Keep the
+// original, shorter attribution label in notifications and the intake archive.
+function crmPayload(lead: ContactLead, reference: string) {
+  const { name, email, phone, message, attribution } = lead;
+  const sourceLabel = attribution.leadSource === "ChatGPT referral"
+    ? "Organic search / SEO - Chat gpt search"
+    : attribution.leadSource;
+  return { externalId: reference, name, email, phone, message, campaign: attribution.campaign, sourceLabel, attribution };
+}
+
 function escapeHtml(value: unknown) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -95,8 +105,7 @@ function notification(lead: ContactLead, reference: string, crmFailed: boolean) 
 async function sendProfileNotification(lead: ContactLead, reference: string, crmFailed: boolean, mail: ReturnType<typeof notification> & {text?: string}, fetcher: typeof fetch, env: NodeJS.ProcessEnv, logger: Pick<Console, "error">): Promise<boolean | null> {
   if (env.CRM_NOTIFICATION_PREFERENCES !== "true") return null;
   const event = crmFailed ? "crm-alert" : "notification";
-  const payload = { externalId: reference, name: lead.name, email: lead.email, phone: lead.phone,
-    message: lead.message, campaign: lead.attribution.campaign, sourceLabel: lead.attribution.leadSource, attribution: lead.attribution };
+  const payload = crmPayload(lead, reference);
   try {
     const response = await fetcher("https://crm.ckcwoodworks.com/api/intake/website_msl/notify", {
       method: "POST", headers: { "Content-Type": "application/json", "x-crm-key": env.CRM_INGEST_SECRET || "" },
@@ -157,11 +166,7 @@ export async function sendNotification(lead: ContactLead, reference: string, crm
 export async function saveToCRM(lead: ContactLead, reference: string) {
   const key = process.env.CRM_INGEST_SECRET;
   if (!key) { console.error('CRM delivery is not configured', { reference }); return false; }
-  const payload = {
-    externalId: reference, name: lead.name, email: lead.email, phone: lead.phone,
-    message: lead.message, campaign: lead.attribution.campaign,
-    sourceLabel: lead.attribution.leadSource, attribution: lead.attribution,
-  };
+  const payload = crmPayload(lead, reference);
   // A lost response may follow a committed save. Every retry keeps the same ID
   // and content; the CRM acknowledges that receipt without creating another lead.
   for (let attempt = 1; attempt <= 3; attempt++) {

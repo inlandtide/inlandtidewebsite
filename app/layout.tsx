@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Cormorant_Garamond, Zilla_Slab } from "next/font/google";
 import JsonLd from "./components/JsonLd";
 import LeadAttribution from "./components/LeadAttribution";
+import { googleAnalyticsScript, metaPixelScript } from "./lib/analytics-tags";
 import { defaultOgImage, localBusinessSchema, siteName, siteUrl, websiteSchema } from "./data/seo";
 import "./globals.css";
 
@@ -89,49 +90,24 @@ export default function RootLayout({
         <Script
           id="meta-pixel"
           strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;t.fetchPriority='low';
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '3892771434365667');
-              fbq('track', 'PageView');
-            `,
-          }}
+          dangerouslySetInnerHTML={{ __html: metaPixelScript }}
         />
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=3892771434365667&ev=PageView&noscript=1"
-            alt=""
-          />
-        </noscript>
-        {/* Google Analytics */}
-        <Script
-          id="google-analytics"
-          fetchPriority="low"
-          src="https://www.googletagmanager.com/gtag/js?id=G-FWKJVE2EMS"
-          strategy="afterInteractive"
-        />
+        {process.env.VERCEL_ENV === "production" && (
+          <noscript>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              height="1"
+              width="1"
+              style={{ display: "none" }}
+              src="https://www.facebook.com/tr?id=3892771434365667&ev=PageView&noscript=1"
+              alt=""
+            />
+          </noscript>
+        )}
         <Script
           id="google-analytics-config"
           strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-FWKJVE2EMS');
-            `,
-          }}
+          dangerouslySetInnerHTML={{ __html: googleAnalyticsScript }}
         />
         <JsonLd data={localBusinessSchema} />
         <JsonLd data={websiteSchema} />
