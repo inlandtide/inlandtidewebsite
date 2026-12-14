@@ -22,7 +22,12 @@ export const metaPixelScript = publicSiteOnly(`
   window.fbq('track', 'PageView');
 `);
 
+// Count taps separately from a successful form submission. Only fixed names
+// are queued. No number, link URL, query, text or form contents are attached.
+// Delegation also covers links added by client-side navigation and mobile menus.
 export const googleAnalyticsScript = publicSiteOnly(`
+  if (window.__mslAnalyticsLoaded) return;
+  window.__mslAnalyticsLoaded = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
@@ -32,4 +37,16 @@ export const googleAnalyticsScript = publicSiteOnly(`
   tag.fetchPriority = 'low';
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-FWKJVE2EMS';
   document.head.appendChild(tag);
+  document.addEventListener('click', function (event) {
+    if (!event.isTrusted || typeof window.gtag !== 'function') return;
+    if (window.location.pathname === '/privacy-policy' || window.location.pathname === '/seo-dashboard') return;
+    var link = event.target && event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    var action;
+    if (href === 'tel:+13148180815') action = 'phone_link_click';
+    else if (href === '/contact' || href === '#request-consultation') action = 'consultation_link_click';
+    else return;
+    try { window.gtag('event', action); } catch (_) { /* allow navigation without analytics */ }
+  }, { capture: true, passive: true });
 `);

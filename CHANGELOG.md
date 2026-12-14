@@ -7,6 +7,7 @@
 - Consultation emails and the CRM intake payload distinguish paid ChatGPT campaigns from ChatGPT referrals. A paid medium is required. Existing records, forms, data collection and delivery endpoints are unchanged.
 - The CRM continues to group ChatGPT referrals with its existing organic ChatGPT source. Paid Meta website inquiries use their own source, separate from instant forms.
 - Meta and Google browser tags now check the production hostname before loading, keeping local development and Vercel preview activity out of live reporting. The JavaScript-free pixel is restricted to production builds.
+- Analytics counts taps on the business phone link (`phone_link_click`) and the contact or consultation links (`consultation_link_click`) separately from successful submissions. These events add no custom parameters and do not count as leads or calls. Bidding is unchanged.
 
 ## 2026-11-24 — Consultation requests with a blank location
 
