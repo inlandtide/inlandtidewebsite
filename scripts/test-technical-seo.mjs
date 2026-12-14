@@ -75,6 +75,10 @@ test("every sitemap page retains canonical/indexability, corrected business iden
       assert.equal(business.address.streetAddress, "1750 Salzman Ave");
       assert.equal(business.address.postalCode, "63133");
       assert.equal(business.parentOrganization["@id"], "https://ckcwoodworks.com/#business");
+      assert.deepEqual(business.sameAs, [
+        "https://maps.apple.com/place?place-id=I1F6C12C0C7236928",
+        "https://www.facebook.com/profile.php?id=61590319183369",
+      ]);
       const hero = tags(html, "img").find(({ fetchpriority }) => fetchpriority === "high");
       assert.ok(hero, "the hero must be discoverable in the initial HTML");
       assert.equal(hero.loading, "eager");

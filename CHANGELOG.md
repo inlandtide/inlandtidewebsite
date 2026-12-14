@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Public profiles and IndexNow
+
+- Identified the residential business in structured data with its own Apple Maps and Facebook links.
+- Added a public IndexNow verification file and a separate GitHub release check for new and updated sitemap pages. No changes to the visible site, form routing or analytics.
+
 ## 2026-12-14 — ChatGPT Business Hub verification
 
 - Added the public business verification meta tag to the homepage only. Page copy, forms and tracking are unchanged.

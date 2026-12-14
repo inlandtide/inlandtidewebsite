@@ -111,6 +111,14 @@ The sitemap excludes the dashboard and archived service. Its `lastModified` valu
 
 The November 4 technical SEO changes preserve visible content and layout. Responsive logo hints match the existing rendered dimensions; hero images use eager loading and high fetch priority. Structured data uses the full `1750 Salzman Ave`, `63133` address and CKC's established `https://ckcwoodworks.com/#business` identity. Unknown and archived routes return 404 with noindex, without a homepage canonical or inherited positive indexing directives. See `docs/technical-seo-2026-11-04.md` for verification, redirect configuration and the read-only regression command.
 
+### IndexNow notifications
+
+When a public page changes materially, update its date in `app/data/page-updates.ts`. For a new top-level route, review the public route list in `scripts/indexnow.mjs`. Keep form endpoints, campaign pages and internal tools out.
+
+On relevant pushes to `main`, the read-only GitHub Actions workflow compares dates with the pre-push commit. It waits for the public verification file and changed sitemap dates on mouldingstl.com, checks for an indexable, canonical response, then tells IndexNow about only those URLs. This runs separately from Vercel. The public verification file is not a Bing Webmaster Tools credential.
+
+Run `node --test scripts/test-indexnow.mjs` offline. Run `node scripts/indexnow.mjs` to check the live site without submitting. For a second meaningful edit on the same day, use `node scripts/indexnow.mjs --send /contact` after verifying the release, replacing `/contact` with the updated path. HTTP 202 means key validation is pending. Submission does not ensure indexing.
+
 ## Integrations & Data Flow
 
 The contact form uses a secure Next.js serverless API route at `app/api/contact/route.ts`. The form gathers customer details and enriches the message with project type and project location, while preserving the backend payload shape used by the existing Google Sheets integration.

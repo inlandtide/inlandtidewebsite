@@ -73,6 +73,11 @@ export const localBusinessSchema = {
   logo: logoUrl,
   image: [homeHeroUrl, defaultOgImage],
   hasMap: businessAddressMapUrl,
+  // The shop address is shared. These profiles identify the residential brand.
+  sameAs: [
+    "https://maps.apple.com/place?place-id=I1F6C12C0C7236928",
+    "https://www.facebook.com/profile.php?id=61590319183369",
+  ],
   description:
     "As the residential arm of CKC Woodworks, Moulding Saint Louis provides custom cabinetry, built-ins, moulding, wainscoting and finish carpentry for St. Louis homes.",
   parentOrganization: ckcOrganization,
