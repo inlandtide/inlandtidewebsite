@@ -8,7 +8,7 @@ import { breadcrumbSchema, pageMetadata, siteUrl } from "../data/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Free St. Louis Moulding & Cabinetry Consultation",
-  description: "Request a free consultation for moulding, wainscoting, custom cabinetry, built-ins or finish carpentry in St. Louis. Call or text (314) 818-0815.",
+  description: "Request a free consultation for moulding, wainscoting, custom cabinetry, built-ins or finish carpentry in St. Louis. Call (314) 818-0815.",
   path: "/contact",
   absoluteTitle: true,
   image: `${siteUrl}/images/placeholders/contact-fireplace-surround.jpg`,
@@ -41,7 +41,7 @@ export default function ContactPage() {
                 Tell us about the details you want to add to your home.
               </h1>
               <p className="mt-7 max-w-3xl text-xl leading-9 text-[#FEFAF1]/76">
-                Share the rooms, project type, and inspiration you have in mind for a free consultation. We will review your inquiry and help determine the best next step. You can also <a href="tel:3148180815" className="underline underline-offset-4">call</a> or <a href="sms:+13148180815" className="underline underline-offset-4">text (314) 818-0815</a>.
+                Share the rooms, project type, and inspiration you have in mind for a free consultation. We will review your inquiry and help determine the best next step. <a href="tel:+13148180815" className="underline underline-offset-4">Call (314) 818-0815</a>.
               </p>
               <p className="mt-4 text-base text-[#FEFAF1]/76">Contact hours: Monday–Friday, 8am–5pm.</p>
               <p className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#B4904E]">

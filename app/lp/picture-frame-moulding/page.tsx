@@ -312,7 +312,7 @@ export default function PictureFrameMouldingLandingPage() {
                 className="h-auto w-full"
               />
             </div>
-            <p className="mt-6 text-sm text-[#FEFAF1]/70">Prefer to talk first? <a href="tel:+13148180815" className="font-semibold text-[#B4904E] underline underline-offset-4">Call</a> or <a href="sms:+13148180815" className="font-semibold text-[#B4904E] underline underline-offset-4">text (314) 818-0815</a>.</p>
+            <p className="mt-6 text-sm text-[#FEFAF1]/70">Prefer to talk first? <a href="tel:+13148180815" className="font-semibold text-[#B4904E] underline underline-offset-4">Call (314) 818-0815</a>.</p>
           </div>
         </div>
       </section>
