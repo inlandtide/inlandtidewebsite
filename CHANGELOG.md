@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Search descriptions
+
+- Shortened the home and commercial page descriptions to fit Bing’s recommended range. The sitemap now reflects those two edits.
+- Added a check for missing, duplicate or out-of-range descriptions on sitemap pages. Page copy, forms and tracking are unchanged.
+
 ## 2026-12-14 — Public profiles and IndexNow
 
 - Identified the residential business in structured data with its own Apple Maps and Facebook links.

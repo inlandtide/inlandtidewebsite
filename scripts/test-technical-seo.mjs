@@ -45,6 +45,11 @@ test("every sitemap page retains canonical/indexability, corrected business iden
       const canonicals = tags(html, "link").filter(({ rel }) => rel === "canonical");
       assert.equal(canonicals.length, 1);
       assert.equal(new URL(canonicals[0].href).href, url.href);
+      const descriptions = tags(html, "meta").filter(({ name }) => name === "description");
+      assert.equal(descriptions.length, 1, "Expected a single search description");
+      const length = descriptions[0].content.trim().length;
+      assert.ok(length >= 25 && length <= 160,
+        `Search description has ${length} characters. Bing recommends 25 to 160.`);
       const directives = indexingDirectives(html);
       assert.ok(directives.includes("index"));
       assert.ok(directives.includes("max-image-preview:large"));

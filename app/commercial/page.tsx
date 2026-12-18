@@ -50,7 +50,7 @@ const shopPhotos = [
 export const metadata: Metadata = {
   title: "Commercial Manufacturing & Woodwork in St. Louis",
   description:
-    "Commercial cabinetry, casework, doors, specialty runs, and architectural woodwork in St. Louis through CKC Woodworks, a union shop with more than 40 years of experience.",
+    "CKC Woodworks is a St. Louis union shop with over 40 years of experience building commercial cabinetry, casework, doors and architectural millwork.",
   alternates: { canonical: "/commercial" },
   robots: indexableRobots,
   openGraph: {

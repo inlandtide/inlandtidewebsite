@@ -23,7 +23,7 @@ const promises = [
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "St. Louis Moulding & Finish Carpentry | Moulding Saint Louis",
-    description: "St. Louis installation specialists for custom moulding, wainscoting, cabinetry, built-ins and finish carpentry. The residential arm of CKC Woodworks. Free consultations.",
+    description: "Custom moulding, wainscoting, built-ins and cabinetry designed and installed in St. Louis homes by CKC Woodworks’ residential team. Get a free consultation.",
     path: "/",
     absoluteTitle: true,
   }),
