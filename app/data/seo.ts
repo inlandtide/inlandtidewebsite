@@ -152,7 +152,7 @@ export const commercialWoodworkSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${siteUrl}/commercial#service`,
-  name: "Commercial Manufacturing & Woodwork in St. Louis",
+  name: "Commercial Cabinetry & Millwork in St. Louis",
   serviceType: [
     "Commercial cabinetry",
     "Commercial casework",
@@ -161,7 +161,7 @@ export const commercialWoodworkSchema = {
     "Architectural woodwork",
   ],
   description:
-    "Commercial cabinetry, casework, doors, specialty runs, and architectural woodwork in St. Louis through CKC Woodworks, a union shop with more than 40 years of experience.",
+    "CKC Woodworks is a St. Louis union shop with over 40 years of experience building commercial cabinetry, casework, doors and architectural millwork.",
   url: `${siteUrl}/commercial`,
   areaServed: stLouisServiceArea,
   provider: ckcOrganization,

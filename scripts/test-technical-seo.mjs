@@ -45,6 +45,10 @@ test("every sitemap page retains canonical/indexability, corrected business iden
       const canonicals = tags(html, "link").filter(({ rel }) => rel === "canonical");
       assert.equal(canonicals.length, 1);
       assert.equal(new URL(canonicals[0].href).href, url.href);
+      const titles = [...html.matchAll(/<title\b[^>]*>(.*?)<\/title>/gs)];
+      assert.equal(titles.length, 1, "Expected a single page title");
+      const title = titles[0][1].replaceAll("&amp;", "&").trim();
+      assert.ok(title.length > 0 && title.length <= 70, `Check the full title including the brand suffix: ${title}`);
       const descriptions = tags(html, "meta").filter(({ name }) => name === "description");
       assert.equal(descriptions.length, 1, "Expected a single search description");
       const length = descriptions[0].content.trim().length;

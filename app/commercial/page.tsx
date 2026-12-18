@@ -48,13 +48,12 @@ const shopPhotos = [
 ];
 
 export const metadata: Metadata = {
-  title: "Commercial Manufacturing & Woodwork in St. Louis",
-  description:
-    "CKC Woodworks is a St. Louis union shop with over 40 years of experience building commercial cabinetry, casework, doors and architectural millwork.",
+  title: commercialWoodworkSchema.name,
+  description: commercialWoodworkSchema.description,
   alternates: { canonical: "/commercial" },
   robots: indexableRobots,
   openGraph: {
-    title: "Commercial Manufacturing & Woodwork in St. Louis",
+    title: commercialWoodworkSchema.name,
     description:
       "A union commercial woodshop for custom cabinetry, casework, doors, specialty runs, and architectural millwork in St. Louis.",
     url: `${siteUrl}/commercial`,
@@ -70,7 +69,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commercial Manufacturing & Woodwork in St. Louis",
+    title: commercialWoodworkSchema.name,
     description:
       "Commercial cabinetry, casework, doors, specialty runs, and architectural woodwork through CKC Woodworks.",
     images: [`${siteUrl}/images/ckc-woodworks/ckc-woodworks-cnc-panel-processing.jpg`],

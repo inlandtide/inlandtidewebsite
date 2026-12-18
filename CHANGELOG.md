@@ -4,6 +4,7 @@
 
 - Shortened the home and commercial page descriptions to fit Bing’s recommended range. The sitemap now reflects those two edits.
 - Added a check for missing, duplicate or out-of-range descriptions on sitemap pages. Page copy, forms and tracking are unchanged.
+- Shortened the commercial search title and aligned it with the service metadata. The SEO check now accounts for the brand suffix in page titles.
 
 ## 2026-12-14 — Public profiles and IndexNow
 
