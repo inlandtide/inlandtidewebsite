@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 — Conversion connection verified
+
+- OpenAI accepted a validation-only lead event from the production build. Kept the credential check available on demand and restored the regular build command so future releases do not depend on the ads service.
+
 ## 2026-12-28 — ChatGPT Ads consultations
 
 - Report accepted consultation requests tied to paid ChatGPT clicks through the server. Keep contact details, project notes and organic referrals out of these reports.
