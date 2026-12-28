@@ -85,6 +85,7 @@ test('Email preserves attribution and escaping; unconfirmed background storage s
       },
     });
     const route = load('app/api/contact/route.ts', {
+      '../../lib/chatgpt-conversion':{reportChatGPTLead:async()=>{}},
       '../../lib/lead-attribution':core,
       '../../lib/contact-delivery':delivery,
       'next/server':{after:callback=>pending.push(callback),NextResponse:{json:(body,init)=>({body,...init})}},
@@ -117,6 +118,7 @@ test('website emails keep paid and referral labels and CRM uses its existing org
       },
     });
     const route = load('app/api/contact/route.ts', {
+      '../../lib/chatgpt-conversion':{reportChatGPTLead:async()=>{}},
       '../../lib/lead-attribution':core, '../../lib/contact-delivery':delivery,
       'next/server':{after:callback=>pending.push(callback), NextResponse:{json:(body,init)=>({body,...init})}},
     });

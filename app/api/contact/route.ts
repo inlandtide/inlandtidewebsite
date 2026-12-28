@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { after, NextRequest, NextResponse } from "next/server";
 import { summarizeAttribution } from "../../lib/lead-attribution";
 import { type ContactLead, saveToCRM, sendNotification } from "../../lib/contact-delivery";
+import { reportChatGPTLead } from "../../lib/chatgpt-conversion";
 
 // Includes email, CRM fallback and post-response work; external calls have
 // shorter timeouts. after() keeps Vercel alive even after the visitor leaves.
@@ -62,6 +63,12 @@ export async function POST(req: NextRequest) {
   const started = Date.now();
   const emailed = await sendNotification(lead, reference);
 
+  function measureAcceptedLead() {
+    if (lead.attribution.leadSource === "ChatGPT Ads") {
+      after(() => reportChatGPTLead(req, reference));
+    }
+  }
+
   if (emailed) {
     after(async () => {
       // Retries reuse the same CRM identity, so a lost receipt cannot duplicate a lead.
@@ -69,6 +76,7 @@ export async function POST(req: NextRequest) {
         await sendNotification(lead, reference, true);
       }
     });
+    measureAcceptedLead();
     console.info("Contact accepted via email", { reference, durationMs: Date.now() - started });
     return NextResponse.json({ success: true }, { status: 200 });
   }
@@ -77,6 +85,7 @@ export async function POST(req: NextRequest) {
   // a confirmed CRM save instead of claiming receipt or losing the lead.
   if (await saveToCRM(lead, reference)) {
     after(async () => { await sendNotification(lead, reference); });
+    measureAcceptedLead();
     console.info("Contact accepted via CRM fallback", { reference, durationMs: Date.now() - started });
     return NextResponse.json({ success: true }, { status: 200 });
   }

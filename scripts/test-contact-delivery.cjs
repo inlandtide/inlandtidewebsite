@@ -13,9 +13,10 @@ function load(path, dependencies = {}, globals = {}) {
 const core = load('app/lib/lead-attribution.ts');
 const valid = {name:'Test <Lead>',email:'test@example.com',phone:'+13145550100',message:'<b>Example inquiry</b>'};
 const deferred = () => { let resolve; const promise = new Promise(r=>{resolve=r}); return {promise,resolve}; };
-function setup({email = async()=>true, crm = async()=>true} = {}) {
+function setup({email = async()=>true, crm = async()=>true, measure = async()=>{}} = {}) {
   const pending = [], calls = [];
   const route = load('app/api/contact/route.ts', {
+    '../../lib/chatgpt-conversion':{reportChatGPTLead:measure},
     '../../lib/lead-attribution':core,
     '../../lib/contact-delivery':{
       sendNotification: async(...args)=>{calls.push(['email',...args]);return email(...args)},
@@ -25,6 +26,27 @@ function setup({email = async()=>true, crm = async()=>true} = {}) {
   });
   return {...route,pending,calls,submit:(body=valid)=>route.POST({json:async()=>body})};
 }
+
+test('Only confirmed ChatGPT Ads leads schedule measurement, also during email fallback', async()=>{
+  const calls = [];
+  const reference = '94e570c5-6410-4522-9e31-ac80940b4a90';
+  for (const [query, email, crm, trap, expected] of [
+    ['chatgpt&utm_medium=cpc', true, true, '', 1],
+    ['chatgpt&utm_medium=cpc', false, true, '', 1],
+    ['chatgpt&utm_medium=cpc', false, false, '', 0],
+    ['chatgpt&utm_medium=cpc', true, true, 'spam', 0],
+    ['chatgpt.com&utm_medium=organic', true, true, '', 0],
+    ['google&utm_medium=cpc', true, true, '', 0],
+    ['facebook&utm_medium=paid_social', true, true, '', 0],
+  ]) {
+    const app = setup({email:async()=>email,crm:async()=>crm,measure:async(_,ref)=>calls.push(ref)});
+    const touch = core.captureTouch('https://mouldingstl.com/?utm_source='+query, '');
+    await app.submit({...valid, submissionId:reference, attribution:core.advanceAttribution(null,touch), projectWebsite:trap});
+    assert.equal(calls.length,0);
+    for (const work of app.pending) await work();
+    assert.deepEqual(calls.splice(0),expected?[reference]:[]);
+  }
+});
 
 test('A filled consultation trap produces no email, CRM delivery or deferred work', async()=>{
   for (const value of ['https://example.invalid', true, null]) {

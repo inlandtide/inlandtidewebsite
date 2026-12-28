@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-const lastUpdated = "October 30, 2026";
+const lastUpdated = "December 28, 2026";
 
 const sections = [
   {
@@ -36,7 +36,7 @@ const sections = [
   },
   {
     heading: "Cookies",
-    body: "Our website uses cookies and similar browser storage to support analytics. We use first-party local storage to remember referral and campaign information for lead attribution, using observations from the preceding 30 days. This can include campaign tags, the landing-page path, referring site, and visit time. Our lead-attribution record stores whether an advertising click identifier was present, rather than its full value. You can clear or block browser storage; submitting a consultation request does not depend on this attribution storage.",
+    body: "Our website uses cookies and similar browser storage to support analytics. We use first-party local storage to remember referral and campaign information for lead attribution, using observations from the preceding 30 days. This can include campaign tags, the landing-page path, referring site, and visit time. We keep the ChatGPT ad click reference described above in a separate cookie, outside your lead record. You can clear or block browser storage and still submit a consultation request.",
   },
   {
     heading: "Contact Form Submissions",
@@ -143,6 +143,22 @@ export default function PrivacyPolicyPage() {
                           className="text-[#B4904E] underline underline-offset-4 hover:opacity-75"
                         >
                           Meta&apos;s Privacy Policy
+                        </a>
+                        .
+                      </p>
+                      <p>
+                        If you click a ChatGPT ad, we may save its click reference in a cookie for up to
+                        30 days. When we receive a consultation request linked to that click, we send OpenAI
+                        the click reference, an event ID, the time and the website page to measure ad results.
+                        We exclude your contact information and project details from this report. We honor
+                        Global Privacy Control and Do Not Track for this measurement. See the{" "}
+                        <a
+                          href="https://openai.com/policies/privacy-policy/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#B4904E] underline underline-offset-4 hover:opacity-75"
+                        >
+                          OpenAI Privacy Policy
                         </a>
                         .
                       </p>

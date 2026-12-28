@@ -149,6 +149,14 @@ Google advertising click markers or explicit Google paid UTMs indicate Google Ad
 
 See `integrations/google-apps-script/README.md` for the coordinated deployment order and campaign-tag examples. Run `node --test scripts/test-contact-delivery.cjs scripts/test-lead-attribution.cjs scripts/test-google-ads-leads.cjs scripts/test-crm.cjs` for delivery, attribution and CRM regression tests.
 
+### ChatGPT Ads measurement
+
+Only the production website stores a separate 30-day click cookie for tagged ChatGPT CPC visits with one valid `oppref`. Keep `utm_source=chatgpt&utm_medium=cpc` on the campaign. The contact endpoint reports `lead_created` after a successful handoff if the latest identifiable source is still ChatGPT Ads, the click reference is available and the visitor has not opted out. The submission ID deduplicates retries. No contact fields, page query strings or browser identifiers beyond the ad click reference enter the event. No browser pixel is required.
+
+Run `node --test scripts/test-chatgpt-ads.cjs scripts/test-contact-delivery.cjs` for local checks. The tests use simulated network responses.
+
+To check a new conversion credential in a server environment where it is already configured, run `node scripts/validate-chatgpt-ads.mjs`. It uses the vendor's validation mode without a customer, click reference or stored conversion.
+
 ### Email Notifications Using Resend
 
 The [Resend API](https://resend.com/) sends a transactional notification email to the team after every valid submission. The direct API request supports an abort timeout; notification and spreadsheet-alert emails have separate idempotency keys.
@@ -164,6 +172,7 @@ The following environment variables must be configured in Vercel, or locally in 
 | Variable Name | Description |
 | :--- | :--- |
 | `RESEND_API` | API key for the Resend account. Used to authenticate the Resend Node.js SDK. |
+| `CHATGPT_ADS_CONVERSION_KEY` | Optional production-only secret for ChatGPT Ads conversion reporting. Store in Vercel and redeploy after rotation. Inquiries still work without it. |
 | `GOOGLE_SHEETS_WEBAPP_URL` | Full URL of the deployed Google Apps Script Webhook. |
 | `GOOGLE_ADS_LEAD_WEBHOOK_KEY` | Production-only secret shared with Google Ads lead form delivery settings and the bound Apps Script property of the same name. Never commit it or expose it to browser code. |
 

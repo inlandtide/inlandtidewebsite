@@ -86,7 +86,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${zilla.variable}`}>
       <body className="antialiased">
-        <LeadAttribution />
+        <LeadAttribution
+          chatGPTEnabled={process.env.VERCEL_ENV === "production" && !!process.env.CHATGPT_ADS_CONVERSION_KEY}
+        />
         <Script
           id="meta-pixel"
           strategy="afterInteractive"

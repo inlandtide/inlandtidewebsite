@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 — ChatGPT Ads consultations
+
+- Report accepted consultation requests tied to paid ChatGPT clicks through the server. Keep contact details, project notes and organic referrals out of these reports.
+- Documented the separate 30-day cookie and privacy choices. Added checks for consent signals, delivery failures, duplicate submissions and unrelated traffic.
+
 ## 2026-12-18 — Search descriptions
 
 - Shortened the home and commercial page descriptions to fit Bing’s recommended range. The sitemap now reflects those two edits.
