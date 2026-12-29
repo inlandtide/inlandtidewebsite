@@ -10,7 +10,7 @@ Retain the original submission or equivalent consent record and opt-out history 
 
 ## Remaining operations before activation
 
-- Confirm legal name exactly as on IRS EIN filing, DBA, address and support email in Snapcom registration. Snapcom's supplied packet names CKC; ask Mini to accept the Moulding-only version and correct registration brand, number and URLs. Confirm software, embedded links, use case and one-time fee. No contract opt-in in the initial rollout; tell Mini.
+- Use the confirmed legal name CKC Manufacturing, Inc. and DBA Moulding Saint Louis. Confirm its existing EIN, address and support email in Snapcom registration. Snapcom's supplied packet names CKC; ask Mini to accept the Moulding-only version and correct registration brand, number and URLs. Confirm software, embedded links, use case and one-time fee. No contract opt-in in the initial rollout; tell Mini.
 - Have the policies and adapted disclosure reviewed for accuracy by business/legal owner. Confirm five-year retention and support contact channel before carrier submission.
 - Provide Snapcom the live policy and terms URLs, form screenshot, notice, verbal script, campaign description/sample messages, and consent recording method. Confirm whether Snapcom or the CRM must send the JOIN/START, HELP and STOP automated replies. Do not activate automated sending until approved.
 - Implement/verify suppression and logs in Snapcom and any CRM integration so STOP or other reasonable withdrawal stops messages in both systems. Re-enroll only with new consent. Configure all keyword responses with brand name and required disclosures; include STOP guidance in individual customer-care messages. Verify HELP route works.

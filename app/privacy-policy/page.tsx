@@ -103,7 +103,7 @@ export default function PrivacyPolicyPage() {
 
               {/* Intro */}
               <p className="text-lg leading-8 text-[#2E404E]">
-                Moulding Saint Louis operates the{" "}
+                CKC Manufacturing, Inc., doing business as Moulding Saint Louis, operates the{" "}
                 <a href="https://mouldingstl.com" className="text-[#B4904E] underline underline-offset-4 hover:opacity-75">
                   mouldingstl.com
                 </a>{" "}

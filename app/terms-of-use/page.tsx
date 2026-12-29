@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  { heading: "Use of this website", body: "By using mouldingstl.com, you agree to these Terms of Use. If you do not agree, please do not use the website." },
+  { heading: "Use of this website", body: "CKC Manufacturing, Inc., doing business as Moulding Saint Louis, operates mouldingstl.com. By using the website, you agree to these Terms of Use. If you do not agree, please do not use the website." },
   { heading: "Website content", body: "Text, photographs, project images, logos and other content on this website belong to Moulding Saint Louis or its licensors and may not be copied or used without permission." },
   { heading: "Quotes and projects", body: "Information on this website is general and is not an offer or quote. Project pricing, scope and terms are established in a written quote, proposal or contract, which controls." },
   { heading: "External links", body: "This website may link to sites operated by other parties. Moulding Saint Louis is not responsible for their content or privacy practices." },
@@ -65,7 +65,7 @@ export default function TermsOfUsePage() {
               <section className="mt-12">
                 <h2 className="font-heading text-3xl font-semibold text-[#081828] sm:text-4xl">Contact Us</h2>
                 <div className="mt-1 h-px w-12 bg-[#B4904E]" />
-                <p className="mt-5 text-lg leading-8 text-[#2E404E]">Moulding Saint Louis, 1750 Salzman Ave, St. Louis, MO 63133. Call (314) 818-0815 or use our <Link href="/contact" className="underline underline-offset-4">contact page</Link>.</p>
+                <p className="mt-5 text-lg leading-8 text-[#2E404E]">CKC Manufacturing, Inc., doing business as Moulding Saint Louis, 1750 Salzman Ave, St. Louis, MO 63133. Call (314) 818-0815 or use our <Link href="/contact" className="underline underline-offset-4">contact page</Link>.</p>
               </section>
             </div>
           </div>
