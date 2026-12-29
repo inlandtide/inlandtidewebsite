@@ -3,6 +3,7 @@ import { after, NextRequest, NextResponse } from "next/server";
 import { summarizeAttribution } from "../../lib/lead-attribution";
 import { type ContactLead, saveToCRM, sendNotification } from "../../lib/contact-delivery";
 import { reportChatGPTLead } from "../../lib/chatgpt-conversion";
+import { appendWebsiteSmsConsent, parseWebsiteSmsConsent } from "../../lib/sms-consent";
 
 // Includes email, CRM fallback and post-response work; external calls have
 // shorter timeouts. after() keeps Vercel alive even after the visitor leaves.
@@ -58,8 +59,16 @@ export async function POST(req: NextRequest) {
   if (body.submissionId !== undefined && (typeof body.submissionId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.submissionId))) {
     return NextResponse.json({ error: 'Please submit a valid form.' }, { status: 400 });
   }
+  const smsConsent = parseWebsiteSmsConsent(body.smsConsent, phone);
+  if (body.smsConsent?.optedIn === true && !phone.trim()) {
+    return NextResponse.json({ error: "Please enter your mobile number or uncheck the optional texting box." }, { status: 400 });
+  }
+  // Do not lose an otherwise valid lead if older or malformed consent metadata
+  // cannot be verified. The absence of a server-generated consent record
+  // means no permission to text.
+
   const reference = body.submissionId || randomUUID();
-  const lead: ContactLead = { name: name.trim(), email: email.trim(), phone: phone.trim(), message: message.trim(), attribution: summarizeAttribution(body.attribution) };
+  const lead: ContactLead = { name: name.trim(), email: email.trim(), phone: phone.trim(), message: appendWebsiteSmsConsent(message.trim(), smsConsent), attribution: summarizeAttribution(body.attribution), ...(smsConsent ? { smsConsent } : {}) };
   const started = Date.now();
   const emailed = await sendNotification(lead, reference);
 

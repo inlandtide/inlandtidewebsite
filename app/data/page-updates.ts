@@ -2,14 +2,15 @@
 // Update only the affected routes when publishing a meaningful page change;
 // never derive these values from the build date.
 export const pageLastModified: Record<string, string> = {
+  // December 29: optional SMS consent and legal notices on consultation forms.
+  "/": "2026-12-29",
+  "/contact": "2026-12-29",
   // December 18: shorter search descriptions on the home and commercial pages.
-  "/": "2026-12-18",
   "/commercial": "2026-12-18",
   // December 14: sitewide business image, map and service identity updates.
   "/services": "2026-12-14",
   "/about": "2026-12-14",
   "/gallery": "2026-12-14",
-  "/contact": "2026-12-14",
   "/services/luxury-decorative-moulding": "2026-12-14",
   "/services/picture-frame-moulding": "2026-12-14",
   "/services/crown-moulding": "2026-12-14",

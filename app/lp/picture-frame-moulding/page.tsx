@@ -321,6 +321,7 @@ export default function PictureFrameMouldingLandingPage() {
         <div className="container-xl flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
           <p className="text-sm text-[#FEFAF1]/60">Picture frame moulding, thoughtfully installed and painted in St. Louis.</p>
           <Link href="/privacy-policy" className="text-sm text-[#FEFAF1]/65 underline underline-offset-4 hover:text-[#FEFAF1]">Privacy policy</Link>
+          <Link href="/terms-of-use" className="text-sm text-[#FEFAF1]/65 underline underline-offset-4 hover:text-[#FEFAF1]">Terms of Use</Link>
           <Link href="/" className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B4904E] transition hover:text-[#FEFAF1]">
             Visit the full Moulding Saint Louis website →
           </Link>

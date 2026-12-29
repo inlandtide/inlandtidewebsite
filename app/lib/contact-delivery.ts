@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
 import type { summarizeAttribution } from "./lead-attribution";
+import type { WebsiteSmsConsent } from "./sms-consent";
 
 const NOTIFY_EMAILS = ["tim@inlandtide.com", "ryan@inlandtide.com"];
-export type ContactLead = { name: string; email: string; phone: string; message: string; attribution: ReturnType<typeof summarizeAttribution> };
+export type ContactLead = { name: string; email: string; phone: string; message: string; attribution: ReturnType<typeof summarizeAttribution>; smsConsent?: WebsiteSmsConsent };
 
 // Match the existing organic ChatGPT reporting category exactly. Keep the
 // original, shorter attribution label in notifications and the intake archive.
@@ -28,6 +29,10 @@ function notification(lead: ContactLead, reference: string, crmFailed: boolean) 
     const safeEmail = escapeHtml(email);
     const safePhone = escapeHtml(phone || "—");
     const safeMessage = escapeHtml(message);
+    const consent = lead.smsConsent;
+    const safeConsent = consent
+      ? escapeHtml(`${consent.optedIn ? "YES (checked)" : "NO (unchecked)"} — website form — ${consent.submittedAt} — ${consent.disclosureVersion}`)
+      : "Not verified — do not text";
     const attributionRows = [
       ["Lead source", attribution.leadSource], ["Campaign", attribution.campaign || "Not provided"],
       ["Source / medium", attribution.sourceMedium || "Unknown"], ["First source", attribution.firstSource || "Unknown"],
@@ -82,6 +87,10 @@ function notification(lead: ContactLead, reference: string, crmFailed: boolean) 
             <tr>
               <td style="padding: 9px 0; color: #B4904E; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Phone</td>
               <td style="padding: 9px 0; color: #FEFAF1;">${safePhone}</td>
+            </tr>
+            <tr>
+              <td style="padding: 9px 0; color: #B4904E; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; width: 120px;">SMS consent</td>
+              <td style="padding: 9px 0; color: #FEFAF1;">${safeConsent}</td>
             </tr>
           </table>
 

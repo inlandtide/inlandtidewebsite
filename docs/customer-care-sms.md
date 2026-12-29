@@ -1,0 +1,19 @@
+# Moulding Saint Louis customer-care texting (Snapcom)
+
+Scope: (314) 818-0815, Moulding Saint Louis, mouldingstl.com only. Do not register or send promotional messages. Do not send any outbound business texts before carrier approval and Snapcom confirms that keyword handling/opt-out suppression is working.
+
+## Website consent evidence
+
+All shared consultation forms use the same optional unchecked field, conditional phone requirement, disclosure, privacy and terms URLs. On validated form submission the CRM intake's existing project message and original archive plus internal email handoff contain the original inquiry and a separate section containing the yes/no selection, website source, UTC timestamp and disclosure version. The timestamp reflects the client submission time; internal email receipt and the CRM original submission provide the server receipt date. The existing reference deduplicates retries. The website does not transmit any SMS or consent data to advertising/analytics. Older or invalid consent records do not establish permission to text. A number alone or forwarded contact does not constitute consent. Never interpret arbitrary customer-written project details as a consent record.
+
+Retain the original submission or equivalent consent record and opt-out history at least five years. Staff should log name, number, explicit consent/decline, date/time, source, witness, disclosure version, opt-out timestamp and suppression status. Maintain a restricted consent record if the CRM does not retain archival consent for the required period. Never assume an opt-in from a Meta or Google lead form unless the verified form collected equally clear express permission. Do not import existing leads as opted in.
+
+## Remaining operations before activation
+
+- Confirm legal name exactly as on IRS EIN filing, DBA, address and support email in Snapcom registration. Snapcom's supplied packet names CKC; ask Mini to accept the Moulding-only version and correct registration brand, number and URLs. Confirm software, embedded links, use case and one-time fee. No contract opt-in in the initial rollout; tell Mini.
+- Have the policies and adapted disclosure reviewed for accuracy by business/legal owner. Confirm five-year retention and support contact channel before carrier submission.
+- Provide Snapcom the live policy and terms URLs, form screenshot, notice, verbal script, campaign description/sample messages, and consent recording method. Confirm whether Snapcom or the CRM must send the JOIN/START, HELP and STOP automated replies. Do not activate automated sending until approved.
+- Implement/verify suppression and logs in Snapcom and any CRM integration so STOP or other reasonable withdrawal stops messages in both systems. Re-enroll only with new consent. Configure all keyword responses with brand name and required disclosures; include STOP guidance in individual customer-care messages. Verify HELP route works.
+- Remove the temporary “pending carrier activation” text notice only after Snapcom confirms outbound service is operational.
+- For verbal consent, say: “May Moulding Saint Louis text you at this number about your quote, consultation, project scheduling, installation, and customer service? Message frequency varies, and message and data rates may apply. You can reply STOP at any time to opt out, or HELP for help. Saying yes is not required to work with us. We do not share mobile opt-in information for marketing; please see our Privacy Policy and Terms of Use at mouldingstl.com.” Log the answer the same day, do not text a no or unsure, and send the initial opt-in confirmation before any additional text.
+- Test inbound and outbound customer-care texts, JOIN/START, HELP and STOP after approval; use authorized test numbers, not customers. Never condition purchase on consent or send promotional texts.

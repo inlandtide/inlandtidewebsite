@@ -11,6 +11,7 @@ function load(path, dependencies = {}, globals = {}) {
   return exports;
 }
 const core = load('app/lib/lead-attribution.ts');
+const smsConsent = load('app/lib/sms-consent.ts');
 const valid = {name:'Test <Lead>',email:'test@example.com',phone:'+13145550100',message:'<b>Example inquiry</b>'};
 const deferred = () => { let resolve; const promise = new Promise(r=>{resolve=r}); return {promise,resolve}; };
 function setup({email = async()=>true, crm = async()=>true, measure = async()=>{}} = {}) {
@@ -18,6 +19,7 @@ function setup({email = async()=>true, crm = async()=>true, measure = async()=>{
   const route = load('app/api/contact/route.ts', {
     '../../lib/chatgpt-conversion':{reportChatGPTLead:measure},
     '../../lib/lead-attribution':core,
+    '../../lib/sms-consent':smsConsent,
     '../../lib/contact-delivery':{
       sendNotification: async(...args)=>{calls.push(['email',...args]);return email(...args)},
       saveToCRM: async(...args)=>{calls.push(['crm',...args]);return crm(...args)},
@@ -238,4 +240,42 @@ test('A broker identity conflict never falls back to a changed email; unconfirme
  let direct=0;const d=deliveryWith(async(url)=>{if(url.endsWith('/notify'))return{ok:false,status,json:async()=>({})};direct++;return{ok:false,status:500,json:async()=>({})}}, {RESEND_API:'test',CRM_INGEST_SECRET:'mock-crm-key',CRM_NOTIFICATION_PREFERENCES:'true'});
  assert.equal(await d.sendNotification(lead,'ref'),false);assert.equal(direct,status===409?0:2);
  }
+});
+
+test('Website SMS checkbox is optional and preserves consent evidence and attribution on the CRM and email handoff', async()=>{
+  for (const optedIn of [true,false]) {
+    const app=setup();
+    const submittedAt=new Date().toISOString();
+    const consent={optedIn,submittedAt,disclosureVersion:smsConsent.smsConsentVersion};
+    const touch=core.captureTouch('https://mouldingstl.com/?utm_source=google&utm_medium=cpc','');
+    const attribution=core.advanceAttribution(null,touch);
+    const result=await app.submit({...valid,phone: optedIn ? valid.phone : '',smsConsent:consent,attribution});
+    assert.equal(result.status,200);
+    for(const work of app.pending) await work();
+    assert.deepEqual(app.calls.map(call=>call[0]),['email','crm']);
+    for(const call of app.calls){
+      assert.ok(call[1].message.startsWith(valid.message));
+      assert.ok(call[1].message.includes('Choice: '+(optedIn?'YES (checked)':'NO (unchecked)')));
+      assert.ok(call[1].message.includes(submittedAt));
+      assert.ok(call[1].message.includes(smsConsent.smsConsentVersion));
+      assert.equal(call[1].attribution.leadSource,core.summarizeAttribution(attribution).leadSource);
+    }
+  }
+});
+test('A checked SMS consent box requires a number; malformed or legacy consent does not create affirmative permission or lose a valid inquiry',async()=>{
+  const consent={optedIn:true,submittedAt:new Date().toISOString(),disclosureVersion:smsConsent.smsConsentVersion};
+  const missing=setup();
+  assert.equal((await missing.submit({...valid,phone:' ',smsConsent:consent})).status,400);
+  assert.equal(missing.calls.length,0);
+  for (const value of [undefined,{...consent,optedIn:'true'},{...consent,disclosureVersion:'wrong'}, {...consent,submittedAt:'invalid'}]) {
+    const app=setup();
+    assert.equal((await app.submit({...valid,smsConsent:value})).status,200);
+    assert.equal(app.calls[0][1].message,valid.message);
+  }
+});
+test('Identical consent metadata yields stable content for retries',()=>{
+  const value={optedIn:true,submittedAt:new Date().toISOString(),disclosureVersion:smsConsent.smsConsentVersion};
+  const one=smsConsent.parseWebsiteSmsConsent(value,valid.phone);
+  const two=smsConsent.parseWebsiteSmsConsent(value,valid.phone);
+  assert.equal(smsConsent.appendWebsiteSmsConsent(valid.message,one),smsConsent.appendWebsiteSmsConsent(valid.message,two));
 });

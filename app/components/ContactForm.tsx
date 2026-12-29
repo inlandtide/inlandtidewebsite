@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { getLeadAttribution } from "../lib/browser-attribution";
+import Link from "next/link";
+import { smsConsentDisclosure, smsConsentVersion } from "../lib/sms-consent";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -36,8 +38,10 @@ function trackGALead() {
 export default function ContactForm({ variant = "light", compact = false, defaultProjectType = "", fixedProjectType = "", messageRequired = true, submitLabel = "Request a Consultation" }: ContactFormProps) {
   const [formState, setFormState] = useState<FormState>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [smsOptIn, setSmsOptIn] = useState(false);
+  const smsId = useId();
   const submitting = useRef(false);
-  const delivery = useRef<{ content: string; id: string; attribution: ReturnType<typeof getLeadAttribution> } | null>(null);
+  const delivery = useRef<{ content: string; id: string; attribution: ReturnType<typeof getLeadAttribution>; submittedAt: string } | null>(null);
   const isDark = variant === "dark";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -64,8 +68,9 @@ export default function ContactForm({ variant = "light", compact = false, defaul
       .filter(Boolean)
       .join("\n\n");
 
-    const content = JSON.stringify([name, email, phone, enrichedMessage]);
-    if (delivery.current?.content !== content) delivery.current = { content, id: crypto.randomUUID(), attribution: getLeadAttribution() };
+    const optedIn = (form.elements.namedItem("smsOptIn") as HTMLInputElement).checked;
+    const content = JSON.stringify([name, email, phone, enrichedMessage, optedIn]);
+    if (delivery.current?.content !== content) delivery.current = { content, id: crypto.randomUUID(), attribution: getLeadAttribution(), submittedAt: new Date().toISOString() };
     const data = {
       submissionId: delivery.current.id,
       name,
@@ -74,6 +79,7 @@ export default function ContactForm({ variant = "light", compact = false, defaul
       projectWebsite,
       message: enrichedMessage || message,
       attribution: delivery.current.attribution,
+      smsConsent: { optedIn, submittedAt: delivery.current.submittedAt, disclosureVersion: smsConsentVersion },
     };
 
     try {
@@ -98,6 +104,7 @@ export default function ContactForm({ variant = "light", compact = false, defaul
       } else {
         setFormState("success");
         form.reset();
+        setSmsOptIn(false);
         delivery.current = null;
         // A blocked or broken analytics script must not undo a received lead.
         if (!projectWebsite) {
@@ -155,10 +162,18 @@ export default function ContactForm({ variant = "light", compact = false, defaul
             </Field>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Phone" labelClass={labelClass}>
-              <input type="tel" name="phone" autoComplete="tel" maxLength={100} className={inputClass} placeholder="Your phone number" />
+          <div className="grid items-start gap-4 sm:grid-cols-2">
+            <Field label={smsOptIn ? "Phone *" : "Phone"} labelClass={labelClass}>
+              <input type="tel" name="phone" autoComplete="tel" required={smsOptIn} maxLength={100} className={inputClass} placeholder="Your phone number" />
             </Field>
+            <div className={`flex items-start gap-3 sm:col-span-2 sm:row-start-2 text-sm leading-relaxed ${isDark ? "text-[#FEFAF1]/85" : "text-[#2E404E]"}`}>
+              <input id={smsId} type="checkbox" name="smsOptIn" checked={smsOptIn} onChange={(e) => setSmsOptIn(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#B4904E]" aria-describedby={`${smsId}-policies`} />
+              <div>
+                <label htmlFor={smsId}>{smsConsentDisclosure}</label>{" "}
+                <span id={`${smsId}-policies`}>See our <Link href="/privacy-policy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">Privacy Policy</Link> and <Link href="/terms-of-use" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">Terms of Use</Link>.</span>
+              </div>
+            </div>
+            <div className="sm:col-start-2 sm:row-start-1">
             {fixedProjectType ? locationField : <Field label="Project Type" labelClass={labelClass}>
               <select name="projectType" className={inputClass} defaultValue={defaultProjectType}>
                 <option value="" disabled>Choose a service</option>
@@ -176,6 +191,7 @@ export default function ContactForm({ variant = "light", compact = false, defaul
                 <option>Not sure yet</option>
               </select>
             </Field>}
+            </div>
           </div>
 
           {!fixedProjectType && locationField}
@@ -204,6 +220,9 @@ export default function ContactForm({ variant = "light", compact = false, defaul
           >
             {formState === "submitting" ? "Sending…" : submitLabel}
           </button>
+          <p className={`text-xs leading-relaxed ${isDark ? "text-[#FEFAF1]/75" : "text-[#2E404E]"}`}>
+            Text us at (314) 818-0815 (text reply service is pending carrier activation). Text JOIN or send us your question to reach our team by text, or tell us by phone that you would like texts. By texting this number or agreeing by phone, you agree to receive customer care texts from Moulding Saint Louis about your quote, consultation, project schedule, installations, and customer service. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. <Link href="/privacy-policy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>. <Link href="/terms-of-use" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">Terms of Use</Link>.
+          </p>
         </form>
       )}
     </div>

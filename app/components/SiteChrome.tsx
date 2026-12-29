@@ -121,6 +121,7 @@ export function SiteFooter() {
           <FooterLink href="/gallery">Gallery</FooterLink>
           <FooterLink href="/contact">Contact</FooterLink>
           <FooterLink href="/privacy-policy">Privacy Policy</FooterLink>
+          <FooterLink href="/terms-of-use">Terms of Use</FooterLink>
           <address className="not-italic">
             <a
               href={businessAddressMapUrl}

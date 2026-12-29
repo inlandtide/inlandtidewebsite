@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-const lastUpdated = "December 28, 2026";
+const lastUpdated = "December 29, 2026";
 
 const sections = [
   {
@@ -45,6 +45,11 @@ const sections = [
   {
     heading: "Service Providers",
     body: "We may engage trusted third-party service providers to help us operate our website and deliver our services. These providers are given access to your personal information only to the extent necessary to perform their functions and are obligated not to disclose or use it for any other purpose. Current service providers include Vercel (website and CRM hosting), Neon (CRM database storage), Resend (transactional email delivery), Google (analytics and lead advertising), and Meta (Facebook and Instagram lead advertising).",
+  },
+  {
+    heading: "Text Messaging (SMS)",
+    body: null,
+    custom: "sms",
   },
   {
     id: "data-requests",
@@ -162,6 +167,14 @@ export default function PrivacyPolicyPage() {
                         </a>
                         .
                       </p>
+                    </div>
+                  ) : section.custom === "sms" ? (
+                    <div className="mt-5 space-y-5 text-lg leading-8 text-[#2E404E]">
+                      <p>Moulding Saint Louis offers customer care text messaging once carrier activation is complete. We collect your mobile number, messaging consent records and the content of messages you exchange with us. We use your number only to communicate with you about requested quotes, consultations, project scheduling, installations, schedule changes and customer service. We do not send promotional or marketing texts under this program.</p>
+                      <p>You can opt in by checking the optional, unchecked SMS consent box on our website consultation form, by texting JOIN or your question to (314) 818-0815, or by giving permission directly to a team member by phone after hearing our texting disclosure. Consent is not a condition of purchase. Providing your phone number alone does not give us permission to text.</p>
+                      <p>Message frequency varies. Message and data rates may apply. You can opt out at any time by replying STOP, STOPALL, UNSUBSCRIBE, OPTOUT, CANCEL, END, REVOKE or QUIT, or by notifying us by phone or through our contact page. We honor opt-outs promptly and within ten business days. You will receive no further messages after the opt-out confirmation unless you opt in again, including by replying START. Reply HELP for help, call (314) 818-0815, or use our <Link href="/contact" className="underline underline-offset-4">contact page</Link>.</p>
+                      <p>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All other categories of sharing described in this policy exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.</p>
+                      <p>We keep records of consent and opt-outs, including the phone number, date, time, method, and consent disclosure, for at least five years or longer when necessary to meet legal and carrier requirements. See our <Link href="/terms-of-use" className="underline underline-offset-4">Terms of Use</Link> for more information about the texting program.</p>
                     </div>
                   ) : section.heading === "Children's Privacy" ? (
                     <p className="mt-5 text-lg leading-8 text-[#2E404E]">
